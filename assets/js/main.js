@@ -125,9 +125,7 @@
     var skip = intro.querySelector(".intro-skip");
     if (skip) skip.addEventListener("click", function (e) {
       e.preventDefault(); e.stopPropagation();
-      var heroY = Math.max(tl.scrollTrigger.end, document.getElementById("top").getBoundingClientRect().top + window.scrollY - NAV_OFFSET);
-      if (lenis) lenis.scrollTo(heroY, { immediate: true, force: true }); else window.scrollTo(0, heroY);
-      window.ScrollTrigger.update();
+      if (lenis) lenis.scrollTo(document.getElementById("top"), { immediate: true }); else window.scrollTo(0, document.getElementById("top").getBoundingClientRect().top + window.scrollY);
       document.getElementById("hero-title").setAttribute("tabindex", "-1"); document.getElementById("hero-title").focus({ preventScroll: true });
     }, true);
   }
