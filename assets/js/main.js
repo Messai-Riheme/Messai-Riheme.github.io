@@ -30,7 +30,7 @@
     if (!target) return;
     if (!lenis) return; // native smooth scroll + scroll-padding handle it
     e.preventDefault();
-    lenis.scrollTo(target);
+    lenis.scrollTo(id === "top" ? 0 : target);
     if (history.replaceState) history.replaceState(null, "", "#" + id);
     var focusable = target.matches("section, main") ? target : target.closest("section") || target;
     if (!focusable.hasAttribute("tabindex")) focusable.setAttribute("tabindex", "-1");
@@ -81,65 +81,15 @@
     Object.keys(map).concat("top").forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
   }
 
-
-  /* ---------- Cinematic scroll intro ---------- */
-  var intro = document.getElementById("intro");
-  var introOn = !!(intro && hasGsap && !reduce);
-  if (!introOn) doc.classList.remove("has-intro");
-  if (introOn) {
-    window.gsap.registerPlugin(window.ScrollTrigger);
-    var g = window.gsap, mobile = window.matchMedia("(max-width: 700px)").matches;
-    var frameCount = parseInt(intro.getAttribute("data-frame-count") || "0", 10), framePattern = intro.getAttribute("data-frames");
-    var tl = g.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: intro, start: "top top", end: mobile ? "+=140%" : "+=200%", pin: true, scrub: .6, anticipatePin: 1 } });
-    tl.to(".intro-hint, .intro-skip", { opacity: 0, duration: .08 }, 0);
-    if (frameCount > 0 && framePattern) {
-      // Video mode: draw pre-extracted frames on a canvas according to scroll progress.
-      intro.classList.add("video-mode");
-      var cv = intro.querySelector(".intro-canvas"), cx = cv.getContext("2d"), frames = [], state = { f: 0 };
-      for (var fi = 0; fi < frameCount; fi++) { var im = new Image(); im.src = framePattern.replace("%03d", String(fi).padStart(3, "0")); frames.push(im); }
-      var draw = function () {
-        var im2 = frames[Math.round(state.f)]; if (!im2 || !im2.complete || !im2.naturalWidth) return;
-        var w = cv.clientWidth, h = cv.clientHeight, dpr2 = Math.min(window.devicePixelRatio || 1, 2);
-        if (cv.width !== w * dpr2) { cv.width = w * dpr2; cv.height = h * dpr2; }
-        var sc = Math.max(cv.width / im2.naturalWidth, cv.height / im2.naturalHeight), dw = im2.naturalWidth * sc, dh = im2.naturalHeight * sc;
-        cx.drawImage(im2, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
-      };
-      frames[0].onload = draw; window.addEventListener("resize", draw);
-      tl.to(state, { f: frameCount - 1, duration: .8, onUpdate: draw }, 0);
-    } else {
-      // Photo mode: real portrait, then a device showing a real capture of this site's live demo.
-      g.set(".intro-device", { y: 0, yPercent: 105, opacity: 1, transformOrigin: "50% 35%" });
-      tl.to(".intro-kicker", { opacity: 0, y: -20, duration: .12 }, .03)
-        .to(".intro-portrait", { scale: .8, yPercent: mobile ? -30 : -26, duration: .3 }, 0)
-        .to(".intro-glow", { scale: 1.25, duration: .5 }, 0)
-        .to(".intro-device", { yPercent: mobile ? -55 : -4, duration: .26, ease: "power1.out" }, .1)
-        .to(".intro-portrait", { opacity: .2, duration: .16 }, .24)
-        .to(".intro-device", { scale: mobile ? 1.7 : 2.3, yPercent: mobile ? -95 : -28, duration: .3, ease: "power2.in" }, .4)
-        .to(".intro-portrait", { opacity: 0, duration: .08 }, .42)
-        .to(".intro-bezel img", { opacity: .22, duration: .1 }, .52);
-    }
-    tl.fromTo(".intro-line", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .14 }, .6)
-      .to(".intro-flash", { opacity: 1, duration: .1, ease: "power2.in" }, .82)
-      .set(".intro-line, .intro-device, .intro-portrait, .intro-canvas, .intro-glow", { opacity: 0 }, .92)
-      .to(".intro-flash", { opacity: 0, duration: .08 }, .92);
-    var skip = intro.querySelector(".intro-skip");
-    if (skip) skip.addEventListener("click", function (e) {
-      e.preventDefault(); e.stopPropagation();
-      if (lenis) lenis.scrollTo(document.getElementById("top"), { immediate: true }); else window.scrollTo(0, document.getElementById("top").getBoundingClientRect().top + window.scrollY);
-      document.getElementById("hero-title").setAttribute("tabindex", "-1"); document.getElementById("hero-title").focus({ preventScroll: true });
-    }, true);
-  }
-
   /* ---------- Hero: animated name, rotating role ---------- */
   var words = ["Applied AI", "Machine Learning", "Data Analytics & BI", "Deep Learning"];
   var rot = document.querySelector(".rotator-word");
   if (hasGsap && !reduce) {
     var gsap = window.gsap;
     gsap.registerPlugin(window.ScrollTrigger);
-    var heroTl = gsap.timeline(introOn ? { scrollTrigger: { trigger: ".hero", start: "top 70%", once: true } } : {});
-    heroTl.from(".hero h1 .wi", { yPercent: 105, duration: .9, ease: "power4.out", stagger: .12 }, .1)
-      .from(".portrait", { scale: .94, opacity: 0, duration: 1, ease: "power3.out" }, .2)
-      .from(".hero .eyebrow, .hero .role, .hero .lead, .hero-actions .btn, .hero-meta li", { y: 18, opacity: 0, duration: .7, ease: "power2.out", stagger: .05 }, .35);
+    gsap.from(".hero h1 .wi", { yPercent: 105, duration: .9, ease: "power4.out", stagger: .12, delay: .1 });
+    gsap.from(".hero .eyebrow, .hero .role, .hero .lead, .hero-actions .btn, .hero-meta li", { y: 18, opacity: 0, duration: .7, ease: "power2.out", stagger: .05, delay: .35 });
+    gsap.from(".portrait", { scale: .94, opacity: 0, duration: 1, ease: "power3.out", delay: .2 });
     if (rot) {
       var wi = 0;
       setInterval(function () {
