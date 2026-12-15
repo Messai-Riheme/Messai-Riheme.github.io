@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/interactive.css">
   <link rel="preload" as="image" href="assets/img/rihem-messai.webp">
   <script type="application/ld+json">
   {
@@ -56,6 +57,7 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
+<div class="scroll-progress" aria-hidden="true"></div>
 <header class="nav">
   <div class="container">
     <a class="brand" href="#top" aria-label="Rihem Messai, back to top"><span class="brand-mark" aria-hidden="true">RM</span><span>Rihem Messai</span></a>
@@ -68,6 +70,7 @@
         <li><a href="#education">Education</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#demos">Live demos</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#certifications">Certifications</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -80,11 +83,12 @@
 
 <!-- ======================= HERO ======================= -->
 <section class="hero" id="top" aria-labelledby="hero-title">
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
   <div class="container">
     <div>
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Applicant, ISIMS AI-ENGAGE 2026–2027</p>
-      <h1 id="hero-title">Rihem <span class="grad">Messai</span></h1>
-      <p class="role">Computer Engineering student · Applied AI, Machine Learning &amp; Data</p>
+      <h1 id="hero-title"><span class="w"><span class="wi">Rihem</span></span> <span class="w"><span class="wi grad">Messai</span></span></h1>
+      <p class="role">Computer Engineering student · <span class="rotator" aria-hidden="true"><span class="rotator-word">Applied AI</span></span><span class="sr-only">Applied AI, Machine Learning, Data Analytics and BI</span></p>
       <p class="lead">
         I hold a Bachelor's degree in Data Analytics and Big Data and I am in the engineering cycle at ISIMS Sfax.
         I have built a medical visual question answering model, a breast tumour classifier with an interactive
@@ -93,6 +97,7 @@
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn btn-accent-outline" href="#demos">Try the live demos</a>
         <a class="btn" href="assets/cv/Rihem_Messai_CV.pdf" download><svg aria-hidden="true"><use href="#i-download"/></svg>Download CV</a>
         <a class="btn" href="mailto:riheme.messai@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
         <a class="btn" href="https://www.linkedin.com/in/rihem-messai-536b5a280/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
@@ -112,6 +117,15 @@
     </div>
   </div>
 </section>
+
+<div class="stats" aria-label="Key facts">
+  <div class="container stats-grid">
+    <div class="stat"><b><span data-count="3">3</span></b><span>internships: industrial data, medical AI research, BI</span></div>
+    <div class="stat"><b><span data-count="6">6</span></b><span>projects with public code on GitHub</span></div>
+    <div class="stat"><b><span data-count="97.4" data-decimals="1">97.4</span>%</b><span>test accuracy of my breast cancer SVM (114 samples)</span></div>
+    <div class="stat"><b><span data-count="60.75" data-decimals="2">60.75</span>%</b><span>overall accuracy of Med-VQA on VQA-RAD (451 questions)</span></div>
+  </div>
+</div>
 
 <!-- ======================= ABOUT ======================= -->
 <section id="about" aria-labelledby="about-title">
@@ -654,38 +668,177 @@
   </div>
 </section>
 
+<!-- ======================= LIVE DEMOS ======================= -->
+<section id="demos" aria-labelledby="demos-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Live demos</span>
+      <h2 id="demos-title">Explore the work, don't just read about it</h2>
+      <p>Everything below runs in your browser: no server, no account, no API key. The breast cancer demo runs my actual trained model; the other panels use the real results and the published synthetic data from my repositories.</p>
+    </div>
+
+    <div class="demo-shell reveal">
+      <div class="demo-tabs" role="tablist" aria-label="Interactive demos">
+        <button role="tab" type="button" class="demo-tab" aria-selected="true" aria-controls="demo-bc" id="dtab-bc"><svg aria-hidden="true"><use href="#i-target"/></svg>Breast cancer model</button>
+        <button role="tab" type="button" class="demo-tab" aria-selected="false" aria-controls="demo-ml" id="dtab-ml" tabindex="-1"><svg aria-hidden="true"><use href="#i-pipe"/></svg>ML workflow</button>
+        <button role="tab" type="button" class="demo-tab" aria-selected="false" aria-controls="demo-vqa" id="dtab-vqa" tabindex="-1"><svg aria-hidden="true"><use href="#i-brain"/></svg>Med-VQA explorer</button>
+        <button role="tab" type="button" class="demo-tab" aria-selected="false" aria-controls="demo-bi" id="dtab-bi" tabindex="-1"><svg aria-hidden="true"><use href="#i-chart"/></svg>BI dashboard</button>
+      </div>
+
+      <!-- Breast cancer live model -->
+      <div class="demo-panel" role="tabpanel" id="demo-bc" aria-labelledby="dtab-bc" tabindex="0">
+        <div class="bc-grid">
+          <div>
+            <h3 class="demo-title">Run my trained SVM on real test cases</h3>
+            <p class="demo-text">Pick a sample from the held-out test set (the model never saw it during training), then move the six most important measurements to see how the prediction reacts. The other 24 features keep the sample's values.</p>
+            <div class="case-picker" role="group" aria-label="Test-set samples">
+              <button type="button" class="pill is-on" data-case="0" aria-pressed="true">Sample A</button>
+              <button type="button" class="pill" data-case="1" aria-pressed="false">Sample B</button>
+              <button type="button" class="pill" data-case="2" aria-pressed="false">Sample C</button>
+              <button type="button" class="pill" data-case="3" aria-pressed="false">Sample D</button>
+              <button type="button" class="pill" data-case="4" aria-pressed="false">Sample E (hard case)</button>
+            </div>
+            <div class="sliders" id="bc-sliders"></div>
+            <button type="button" class="btn btn-sm" id="bc-reset">Reset to sample values</button>
+          </div>
+          <div class="bc-result" aria-live="polite">
+            <svg class="gauge" viewBox="0 0 220 130" role="img" aria-labelledby="gauge-label">
+              <title id="gauge-label">Probability of malignancy</title>
+              <path d="M20 115 A90 90 0 0 1 200 115" class="gauge-track"/>
+              <path d="M20 115 A90 90 0 0 1 200 115" class="gauge-fill" id="gauge-fill" pathLength="100"/>
+              <line x1="110" y1="22" x2="110" y2="34" class="gauge-tick"/>
+            </svg>
+            <div class="gauge-value"><b id="bc-prob">–</b><span>probability of malignancy</span></div>
+            <div class="verdict" id="bc-verdict">–</div>
+            <dl class="bc-facts">
+              <div><dt>SVM decision value</dt><dd id="bc-dec">–</dd></div>
+              <div><dt>True diagnosis</dt><dd id="bc-truth">–</dd></div>
+            </dl>
+            <p class="demo-note" id="bc-note">The class comes from the SVM decision function (positive means malignant), as in the Streamlit app; the probability comes from Platt scaling.</p>
+            <p class="demo-disclaimer">Educational demo on a public research dataset. Not a medical tool.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ML workflow -->
+      <div class="demo-panel" role="tabpanel" id="demo-ml" aria-labelledby="dtab-ml" tabindex="0" hidden>
+        <h3 class="demo-title">How the breast cancer model was built</h3>
+        <ol class="steps" role="list">
+          <li><button type="button" class="step is-on" data-step="0" aria-pressed="true"><span>1</span>Data</button></li>
+          <li><button type="button" class="step" data-step="1" aria-pressed="false"><span>2</span>Split</button></li>
+          <li><button type="button" class="step" data-step="2" aria-pressed="false"><span>3</span>Scale</button></li>
+          <li><button type="button" class="step" data-step="3" aria-pressed="false"><span>4</span>Compare</button></li>
+          <li><button type="button" class="step" data-step="4" aria-pressed="false"><span>5</span>Explain</button></li>
+          <li><button type="button" class="step" data-step="5" aria-pressed="false"><span>6</span>Deploy</button></li>
+        </ol>
+        <div class="step-body" id="ml-body" aria-live="polite"></div>
+      </div>
+
+      <!-- Med-VQA explorer -->
+      <div class="demo-panel" role="tabpanel" id="demo-vqa" aria-labelledby="dtab-vqa" tabindex="0" hidden>
+        <div class="vqa-head">
+          <div>
+            <h3 class="demo-title">Inside the Med-VQA architecture</h3>
+            <p class="demo-text">Click a block to see what it does and the shape of its output, or play the flow from image and question to the generated answer.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="vqa-play"><svg aria-hidden="true"><use href="#i-play"/></svg>Play the flow</button>
+        </div>
+        <div class="vqa-flow" role="group" aria-label="Architecture blocks">
+          <div class="vqa-col">
+            <button type="button" class="node node-in" data-node="img">Medical image<small>224 × 224 RGB</small></button>
+            <button type="button" class="node node-in" data-node="q">Clinical question<small>≤ 32 tokens</small></button>
+          </div>
+          <div class="vqa-col">
+            <button type="button" class="node" data-node="vit">ViT-Large<small>303.3 M params</small></button>
+            <button type="button" class="node" data-node="bert">BlueBERT<small>108.9 M params</small></button>
+          </div>
+          <div class="vqa-col">
+            <button type="button" class="node node-key" data-node="fusion">Bidirectional co-attention<small>2 blocks · 8 heads · 35.4 M</small></button>
+          </div>
+          <div class="vqa-col">
+            <button type="button" class="node" data-node="t5">T5-Large<small>737.7 M params</small></button>
+          </div>
+          <div class="vqa-col">
+            <button type="button" class="node node-out" data-node="ans">Generated answer<small>yes / no or free text</small></button>
+          </div>
+        </div>
+        <div class="vqa-detail" id="vqa-detail" aria-live="polite"></div>
+        <div class="vqa-results">
+          <h4 class="chart-title">Verified overall accuracy of generative variants (VQA-RAD, 451 test questions)</h4>
+          <div class="hbar-chart" id="vqa-chart"></div>
+          <p class="demo-note">From the final-year project notebooks. Single runs without a validation set, so differences of one or two points are not conclusive. The model weights (about 1.2 billion parameters) are not distributed, so there is no live inference here.</p>
+        </div>
+      </div>
+
+      <!-- BI dashboard -->
+      <div class="demo-panel" role="tabpanel" id="demo-bi" aria-labelledby="dtab-bi" tabindex="0" hidden>
+        <div class="bi-banner"><strong>Synthetic data.</strong> Fully fictitious invoices generated by my project's own generator, with the same columns as the internship data. The real company data stays private.</div>
+        <div class="bi-filters" role="group" aria-label="Dashboard filters">
+          <label>Year <select id="bi-year"><option value="all">All</option><option>2022</option><option>2023</option></select></label>
+          <label>Segment <select id="bi-seg"><option value="all">All</option><option value="L">Local (TND)</option><option value="E">Export (EUR)</option></select></label>
+          <label>Department <select id="bi-dep"><option value="all">All</option></select></label>
+        </div>
+        <div class="kpis" id="bi-kpis"></div>
+        <div class="bi-charts">
+          <div class="chart-card">
+            <h4 class="chart-title">Monthly revenue (TND)</h4>
+            <div class="legend" id="bi-legend"></div>
+            <div class="vbar-chart" id="bi-monthly"></div>
+            <details class="table-view"><summary>Show as table</summary><div id="bi-table"></div></details>
+          </div>
+          <div class="chart-card">
+            <h4 class="chart-title">Top 5 clients by revenue (TND)</h4>
+            <div class="hbar-chart" id="bi-top"></div>
+          </div>
+        </div>
+        <p class="demo-note">Collection rate = total collected ÷ total invoiced (a ratio of sums, not an average of rates), the same definition as in the project's Python, SQL and DAX code.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <!-- ======================= SKILLS ======================= -->
 <section id="skills" aria-labelledby="skills-title">
   <div class="container">
     <div class="section-head reveal">
       <span class="kicker">Skills</span>
       <h2 id="skills-title">Technical skills</h2>
-      <p>Each group lists where I have used it in practice.</p>
+      <p>Each group lists where I have used it in practice. Pick a project to see which skills it uses.</p>
+    </div>
+    <div class="skill-filter reveal" role="group" aria-label="Filter skills by project">
+      <button type="button" class="pill is-on" data-proj="all" aria-pressed="true">All skills</button>
+      <button type="button" class="pill" data-proj="medvqa" aria-pressed="false">Med-VQA</button>
+      <button type="button" class="pill" data-proj="breast" aria-pressed="false">Breast Cancer</button>
+      <button type="button" class="pill" data-proj="bi" aria-pressed="false">Bee Coders BI</button>
+      <button type="button" class="pill" data-proj="cpg" aria-pressed="false">CPG internship</button>
+      <button type="button" class="pill" data-proj="olive" aria-pressed="false">OliveRaR</button>
+      <button type="button" class="pill" data-proj="evently" aria-pressed="false">EventlyManager</button>
     </div>
     <div class="grid-3">
       <div class="card skill-card reveal">
         <h3><span class="ico" aria-hidden="true"><svg><use href="#i-brain"/></svg></span>AI &amp; Machine Learning</h3>
-        <ul class="chips"><li>Python</li><li>Scikit-learn</li><li>Deep Learning</li><li>NLP</li><li>Computer Vision</li><li>Multimodal AI</li><li>Classification</li><li>Predictive Modeling</li><li>Model Evaluation</li></ul>
+        <ul class="chips"><li data-p="medvqa breast bi">Python</li><li data-p="breast bi">Scikit-learn</li><li data-p="medvqa">Deep Learning</li><li data-p="medvqa">NLP</li><li data-p="medvqa">Computer Vision</li><li data-p="medvqa">Multimodal AI</li><li data-p="medvqa breast bi">Classification</li><li data-p="breast bi">Predictive Modeling</li><li data-p="medvqa breast bi">Model Evaluation</li></ul>
         <p class="used">Used in: Med-VQA, Breast Cancer Prediction, Bee Coders.</p>
       </div>
       <div class="card skill-card reveal">
         <h3><span class="ico" aria-hidden="true"><svg><use href="#i-chart"/></svg></span>Data Analytics &amp; BI</h3>
-        <ul class="chips"><li>Pandas</li><li>NumPy</li><li>Power BI</li><li>Data Visualization</li><li>Statistical Analysis</li><li>KPI Monitoring</li></ul>
+        <ul class="chips"><li data-p="breast bi">Pandas</li><li data-p="breast bi">NumPy</li><li data-p="bi">Power BI</li><li data-p="breast bi cpg">Data Visualization</li><li data-p="breast bi">Statistical Analysis</li><li data-p="bi cpg">KPI Monitoring</li></ul>
         <p class="used">Used in: Bee Coders, CPG internship, Breast Cancer dashboard.</p>
       </div>
       <div class="card skill-card reveal">
         <h3><span class="ico" aria-hidden="true"><svg><use href="#i-pipe"/></svg></span>Data Engineering &amp; ETL</h3>
-        <ul class="chips"><li>SQL</li><li>SSIS</li><li>Talend</li><li>ETL Pipelines</li><li>Data Warehousing</li></ul>
+        <ul class="chips"><li data-p="bi">SQL</li><li>SSIS</li><li data-p="bi">Talend</li><li data-p="bi">ETL Pipelines</li><li data-p="bi">Data Warehousing</li></ul>
         <p class="used">Used in: Bee Coders data warehouse (Talend, star schema).</p>
       </div>
       <div class="card skill-card reveal">
         <h3><span class="ico" aria-hidden="true"><svg><use href="#i-db"/></svg></span>Databases</h3>
-        <ul class="chips"><li>MySQL</li><li>SQL Server</li><li>MongoDB</li><li>Data Indexing</li><li>Database Security &amp; Performance</li></ul>
+        <ul class="chips"><li>MySQL</li><li data-p="evently">SQL Server</li><li data-p="olive">MongoDB</li><li>Data Indexing</li><li>Database Security &amp; Performance</li></ul>
         <p class="used">Used in: OliveRaR (MongoDB), EventlyManager (SQL Server).</p>
       </div>
       <div class="card skill-card reveal">
         <h3><span class="ico" aria-hidden="true"><svg><use href="#i-code"/></svg></span>Software Development</h3>
-        <ul class="chips"><li>Java</li><li>Spring Boot</li><li>Angular</li><li>Laravel</li><li>REST APIs</li></ul>
+        <ul class="chips"><li data-p="olive">Java</li><li data-p="olive">Spring Boot</li><li data-p="olive">Angular</li><li>Laravel</li><li data-p="olive bi">REST APIs</li></ul>
         <p class="used">Used in: OliveRaR (Spring Boot, Angular, REST).</p>
       </div>
       <div class="card skill-card reveal">
@@ -803,7 +956,7 @@
 <footer>
   <div class="container">
     <span>© <span id="year">2026</span> Rihem Messai</span>
-    <span>Plain HTML, CSS and JavaScript · hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a></span>
+    <span>HTML, CSS and JavaScript with GSAP · demos run in your browser · hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a></span>
   </div>
 </footer>
 
@@ -815,6 +968,11 @@
   <p></p>
 </div>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/svm.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/demos.js" defer></script>
 </body>
 </html>
