@@ -220,6 +220,21 @@ section + section { border-top: 1px solid var(--line-soft); }
   .thumbs { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* Pipeline diagram used as the visual of a project without publishable screenshots */
+.flow { margin: 0; display: flex; flex-direction: column; gap: 12px; height: 100%; }
+.flow-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: flow; flex: 1; justify-content: center; }
+.flow-steps li { counter-increment: flow; position: relative; margin: 0; display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: start;
+  background: #0d1218; border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; }
+.flow-steps li::before { content: counter(flow); grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--accent); color: var(--accent-2); font: 600 .8rem var(--font-head); background: rgba(45, 212, 191, .08); }
+.flow-steps li:not(:last-child)::after { content: ""; position: absolute; left: 28px; bottom: -11px; width: 2px; height: 10px; background: var(--line); }
+.flow-steps li:last-child { border-color: rgba(45, 212, 191, .45); }
+.flow-steps b { font-family: var(--font-head); font-size: .92rem; color: var(--text); font-weight: 600; }
+.flow-steps span { font-size: .8rem; color: var(--muted); line-height: 1.4; }
+.flow-head { margin: 0; font: 600 .72rem var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.project-skills { margin-top: 16px; }
+@media (max-width: 560px) { .flow-steps li { padding: 10px 12px; grid-template-columns: 30px 1fr; } }
+
 /* Tabs */
 .tabs { margin-top: 4px; }
 .tablist { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; border-bottom: 1px solid var(--line); margin-bottom: 14px; }

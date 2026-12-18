@@ -121,7 +121,7 @@
 <div class="stats" aria-label="Key facts">
   <div class="container stats-grid">
     <div class="stat"><b><span data-count="3">3</span></b><span>internships: industrial data, medical AI research, BI</span></div>
-    <div class="stat"><b><span data-count="6">6</span></b><span>projects with public code on GitHub</span></div>
+    <div class="stat"><b><span data-count="7">7</span></b><span>projects with public code on GitHub</span></div>
     <div class="stat"><b><span data-count="97.4" data-decimals="1">97.4</span>%</b><span>test accuracy of my breast cancer SVM (114 samples)</span></div>
     <div class="stat"><b><span data-count="60.75" data-decimals="2">60.75</span>%</b><span>overall accuracy of Med-VQA on VQA-RAD (451 questions)</span></div>
   </div>
@@ -209,7 +209,7 @@
             <li>Explored data preprocessing and quality-control techniques to improve data reliability for further analysis.</li>
           </ul>
           <ul class="chips" aria-label="Topics"><li>Industrial data</li><li>KPI monitoring</li><li>Data quality</li><li>Decision support</li></ul>
-          <p class="note">Company data and the DSS belong to CPG, so no screenshots or code are published here.</p>
+          <p class="note">The original industrial datasets and internal CPG information remain confidential. A documented technical version of the project, excluding sensitive company data, is available on GitHub. <a href="#project-cpg">See the project</a></p>
         </div>
       </li>
       <li class="reveal">
@@ -545,6 +545,89 @@
       </div>
     </article>
 
+    <!-- ---------- CPG industrial analytics ---------- -->
+    <article class="project reveal" id="project-cpg" aria-labelledby="p7-title">
+      <div class="project-media">
+        <figure class="flow" aria-labelledby="cpg-flow-cap">
+          <p class="flow-head">From raw belt-scale logs to decisions</p>
+          <ol class="flow-steps">
+            <li><b>Raw exports</b><span>minute-level belt-scale logs: flow, belt speed, cumulative counter</span></li>
+            <li><b>Validation &amp; units</b><span>header detection, duplicate files (SHA-256), units inferred from mass balance</span></li>
+            <li><b>Cleaning &amp; flags</b><span>gaps classified, sensor errors and unusual patterns flagged, no record deleted</span></li>
+            <li><b>Operating states</b><span>running loaded, running empty, stopped, no data; stop episodes</span></li>
+            <li><b>KPIs &amp; statistics</b><span>production, utilisation, empty running, interruptions, completeness, XmR control charts</span></li>
+            <li><b>Decision-support dashboard</b><span>Streamlit + Plotly, global filters, findings, CSV / Excel exports</span></li>
+          </ol>
+          <figcaption id="cpg-flow-cap" class="caption">Processing pipeline of the published code. Dashboard screenshots are not reproduced here because they display company measurements.</figcaption>
+        </figure>
+      </div>
+      <div class="project-body">
+        <span class="tag">Industrial data analytics · Decision support</span>
+        <h3 id="p7-title">CPG – Industrial Analytics &amp; Decision Support Dashboard</h3>
+        <p class="project-sub">An industrial data analytics and decision-support solution developed around conveyor belt-scale monitoring. The project focuses on operational data preparation, data quality assessment, production KPI monitoring and interactive dashboards to support industrial performance analysis.</p>
+        <div class="project-meta"><span>Technical version of the CPG internship work</span><span>Python · pandas · Streamlit · Plotly</span></div>
+        <div class="metrics">
+          <div class="metric"><b>392,821</b><span>minute-level records processed</span></div>
+          <div class="metric"><b>3</b><span>weighing systems analysed</span></div>
+          <div class="metric"><b>5</b><span>dashboard pages</span></div>
+          <div class="metric"><b>66</b><span>automated tests</span></div>
+        </div>
+        <div class="tabs">
+          <div class="tablist" role="tablist" aria-label="CPG project details">
+            <button role="tab" type="button">Problem</button>
+            <button role="tab" type="button">Data quality</button>
+            <button role="tab" type="button">Analysis</button>
+            <button role="tab" type="button">Dashboard</button>
+            <button role="tab" type="button">Scope &amp; limits</button>
+          </div>
+          <div class="tabpanel" role="tabpanel">
+            <p>Belt scales log flow, belt speed and a cumulative tonnage counter about once a minute. Raw exports alone do not say how much was produced, how the belts were used or how far the numbers can be trusted.</p>
+            <ul>
+              <li>Establish reliable production figures and check their consistency.</li>
+              <li>Describe operating states and interruptions.</li>
+              <li>Make data quality visible next to every indicator.</li>
+            </ul>
+          </div>
+          <div class="tabpanel" role="tabpanel">
+            <ul>
+              <li>Header detection, typing and byte-identical duplicate files detected by SHA-256.</li>
+              <li>Flow units inferred per file from a mass balance between the counter and the integrated flow, instead of trusting the column label.</li>
+              <li>Logging gaps classified; sensor errors corrected in a working column; unusual patterns kept and flagged.</li>
+              <li>Coverage calendar and completeness per system and day.</li>
+            </ul>
+          </div>
+          <div class="tabpanel" role="tabpanel">
+            <ul>
+              <li><strong>Operating states</strong> from speed and flow thresholds: a zero flow is not treated as downtime when the belt is running empty.</li>
+              <li><strong>KPIs</strong>: production, flow-integrated mass, mass-balance ratio, utilisation, empty running, interruptions, mean time between interruptions, completeness.</li>
+              <li><strong>Time series</strong>: daily, weekly and monthly trends, hourly profiles, speed regimes and XmR control charts.</li>
+              <li>No machine-learning model: the unlabelled signals do not justify one, so the analysis relies on transparent rules and statistics.</li>
+            </ul>
+          </div>
+          <div class="tabpanel" role="tabpanel">
+            <ul>
+              <li>Executive dashboard, production analysis, operational performance, data quality and minute-level data explorer.</li>
+              <li>Global filters by weighing system and period, comparison with the previous period, decision points generated from the data.</li>
+              <li>CSV and Excel exports; methodology and diagnostics pages.</li>
+            </ul>
+            <h4>Technologies</h4>
+            <ul class="chips"><li>Python</li><li>pandas</li><li>NumPy</li><li>SciPy</li><li>Streamlit</li><li>Plotly</li><li>pytest</li></ul>
+          </div>
+          <div class="tabpanel" role="tabpanel">
+            <ul>
+              <li>The repository is a documented technical presentation of the work, not access to CPG's internal systems.</li>
+              <li>The original industrial datasets are not included; the pipeline expects them in a git-ignored folder.</li>
+              <li>Without shift calendars or stop-reason logs, planned and unplanned stops cannot be separated.</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="chips project-skills" aria-label="Skills"><li>Industrial Data Analytics</li><li>Data Preparation</li><li>Data Quality Assessment</li><li>KPI Monitoring</li><li>Decision Support Systems</li><li>Time-Series Analysis</li></ul>
+        <div class="project-links">
+          <a class="btn btn-sm btn-primary" href="https://github.com/Messai-Riheme/CPG-Industrial-Analytics-Dashboard" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>View on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </article>
+
     <!-- ---------- OliveRAR ---------- -->
     <article class="project reveal" id="project-olive" aria-labelledby="p4-title">
       <div class="project-media">
@@ -818,12 +901,12 @@
     <div class="grid-3">
       <div class="card skill-card reveal">
         <h3><span class="ico" aria-hidden="true"><svg><use href="#i-brain"/></svg></span>AI &amp; Machine Learning</h3>
-        <ul class="chips"><li data-p="medvqa breast bi">Python</li><li data-p="breast bi">Scikit-learn</li><li data-p="medvqa">Deep Learning</li><li data-p="medvqa">NLP</li><li data-p="medvqa">Computer Vision</li><li data-p="medvqa">Multimodal AI</li><li data-p="medvqa breast bi">Classification</li><li data-p="breast bi">Predictive Modeling</li><li data-p="medvqa breast bi">Model Evaluation</li></ul>
+        <ul class="chips"><li data-p="medvqa breast bi cpg">Python</li><li data-p="breast bi">Scikit-learn</li><li data-p="medvqa">Deep Learning</li><li data-p="medvqa">NLP</li><li data-p="medvqa">Computer Vision</li><li data-p="medvqa">Multimodal AI</li><li data-p="medvqa breast bi">Classification</li><li data-p="breast bi">Predictive Modeling</li><li data-p="medvqa breast bi">Model Evaluation</li></ul>
         <p class="used">Used in: Med-VQA, Breast Cancer Prediction, Bee Coders.</p>
       </div>
       <div class="card skill-card reveal">
         <h3><span class="ico" aria-hidden="true"><svg><use href="#i-chart"/></svg></span>Data Analytics &amp; BI</h3>
-        <ul class="chips"><li data-p="breast bi">Pandas</li><li data-p="breast bi">NumPy</li><li data-p="bi">Power BI</li><li data-p="breast bi cpg">Data Visualization</li><li data-p="breast bi">Statistical Analysis</li><li data-p="bi cpg">KPI Monitoring</li></ul>
+        <ul class="chips"><li data-p="breast bi cpg">Pandas</li><li data-p="breast bi cpg">NumPy</li><li data-p="bi">Power BI</li><li data-p="breast bi cpg">Data Visualization</li><li data-p="breast bi cpg">Statistical Analysis</li><li data-p="bi cpg">KPI Monitoring</li></ul>
         <p class="used">Used in: Bee Coders, CPG internship, Breast Cancer dashboard.</p>
       </div>
       <div class="card skill-card reveal">

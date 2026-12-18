@@ -5,7 +5,7 @@ Personal portfolio of **Rihem Messai**, Computer Engineering student at ISIMS Sf
 **Live site:** https://messai-riheme.github.io/
 
 ## Contents
-Hero, About, Education, Experience, Projects (Med-VQA, Breast Cancer Prediction, Client Performance BI & ML, OliveRaR, DevSecOps pipeline, EventlyManager), Skills, Certifications & activities, Contact, downloadable CV.
+Hero, About, Education, Experience, Projects (Med-VQA, Breast Cancer Prediction, Client Performance BI & ML, CPG Industrial Analytics & Decision Support Dashboard, OliveRaR, DevSecOps pipeline, EventlyManager), Skills, Certifications & activities, Contact, downloadable CV.
 
 All screenshots come from the real applications, notebooks or demo recordings; every result shown comes from the linked public repositories.
 
